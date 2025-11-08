@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Мета-теги для корректного отображения и кодировки -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-Скрапер</title>
+    
+    <!-- Подключение CSS стилей -->
+    <!-- Основные стили приложения -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Иконки Font Awesome для визуального оформления -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Основной контейнер приложения -->
+    <div class="container">
+        
+        <!-- Шапка приложения с заголовком и описанием -->
+        <header class="header">
+            <!-- Главный заголовок с иконкой паука (тематическая иконка для скрапинга) -->
+            <h1><i class="fas fa-spider"></i> Веб-Скрапер</h1>
+            <!-- Подзаголовок с описанием функционала -->
+            <p>Извлекает данные с веб-сайтов</p>
+        </header>
+
+        <!-- Основная форма для ввода параметров скрапинга -->
+        <div class="scraper-form">
+            
+            <!-- Группа ввода для URL адреса -->
+            <div class="input-group">
+                <label for="url">URL сайта:</label>
+                <!-- Поле ввода URL с плейсхолдером и значением по умолчанию -->
+                <input type="text" id="url" placeholder="https://example.com" value="https://example.com">
+            </div>
+
+            <!-- Группа выбора типа данных для извлечения -->
+            <div class="input-group">
+                <label>Тип данных:</label>
+                <!-- Контейнер для радиокнопок выбора типа данных -->
+                <div class="radio-group">
+                    <!-- Вариант: Текстовый контент -->
+                    <label>
+                        <input type="radio" name="dataType" value="text" checked>
+                        <span>Текст</span>
+                    </label>
+                    <!-- Вариант: Заголовки (h1-h6) -->
+                    <label>
+                        <input type="radio" name="dataType" value="headers">
+                        <span>Заголовки</span>
+                    </label>
+                    <!-- Вариант: Гиперссылки -->
+                    <label>
+                        <input type="radio" name="dataType" value="links">
+                        <span>Ссылки</span>
+                    </label>
+                    <!-- Вариант: Изображения -->
+                    <label>
+                        <input type="radio" name="dataType" value="images">
+                        <span>Изображения</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Основная кнопка запуска процесса скрапинга -->
+            <button id="scrapeBtn" class="btn-primary">
+                <i class="fas fa-play"></i> Начать скрапинг
+            </button>
+        </div>
+
+        <!-- Блок индикатора загрузки (изначально скрыт) -->
+        <div id="loading" class="loading hidden">
+            <!-- Анимированный спиннер -->
+            <div class="spinner"></div>
+            <!-- Текст состояния -->
+            <p>Собираем данные...</p>
+        </div>
+
+        <!-- Блок отображения результатов скрапинга (изначально скрыт) -->
+        <div id="results" class="results hidden">
+            <!-- Заголовок секции результатов -->
+            <div class="results-header">
+                <h3>Результаты</h3>
+                <!-- Информационная панель с метаданными и кнопками -->
+                <div class="results-info">
+                    <!-- Счетчик найденных элементов -->
+                    <span id="resultsCount"></span>
+                    <!-- Время выполнения операции -->
+                    <span id="resultsTime"></span>
+                    <!-- Кнопка сохранения результатов -->
+                    <button id="saveBtn" class="btn-secondary">
+                        <i class="fas fa-download"></i> Сохранить
+                    </button>
+                </div>
+            </div>
+            <!-- Основной контейнер для отображения содержимого результатов -->
+            <div id="resultsContent" class="results-content"></div>
+        </div>
+
+        <!-- Блок отображения ошибок (изначально скрыт) -->
+        <div id="error" class="error hidden">
+            <!-- Иконка предупреждения -->
+            <i class="fas fa-exclamation-triangle"></i>
+            <!-- Контейнер для текста сообщения об ошибке -->
+            <span id="errorMessage"></span>
+        </div>
+    </div>
+
+    <!-- Подключение основного JavaScript файла приложения -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
